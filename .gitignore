@@ -1,0 +1,42 @@
+# --- server runtime (never commit) ---
+server/world/
+server/world_nether/
+server/world_the_end/
+server/logs/
+server/libraries/
+server/versions/
+server/cache/
+server/.paper/
+server/usercache.json
+server/ops.json
+server/whitelist.json
+server/banned-*.json
+server/eula.txt
+server/*.jar
+server/plugins/*.jar
+server/plugins/**/*.db
+server/plugins/**/*.mv.db
+server/plugins/**/*.trace.db
+server/plugins/**/data/
+server/plugins/LuckPerms/
+server/plugins/AuthMe/
+server/plugins/BetterStructures/
+server/plugins/Terra/packs/
+server/plugins/Terra/imports/
+
+# --- build artefacts ---
+build/
+tools/
+pregen/mcgen.exe
+pregen/job.json
+pregen/pregen.log*
+pregen/server.properties.bak
+pregen/ALLOW-PREGEN.txt
+pregen/server.properties.bak
+
+# --- misc ---
+*.log
+*.zip
+!server/world/datapacks/.gitkeep
+.DS_Store
+Thumbs.db

@@ -1,0 +1,107 @@
+﻿[
+    {
+        "name":  "Paper",
+        "version":  "26.3 build 263",
+        "target":  "paper-26.3.jar",
+        "sha256":  "949a1b05063d5bfd9ca324509d1d4726f2051e5bc81bc5f6f5d96f56f3a6e392",
+        "url":  "https://fill-data.papermc.io/v1/objects/949a1b05063d5bfd9ca324509d1d4726f2051e5bc81bc5f6f5d96f56f3a6e392/paper-26.3-263.jar"
+    },
+    {
+        "name":  "Chunky",
+        "version":  "1.5.66",
+        "target":  "plugins\\Chunky-Paper-1.5.66.jar",
+        "sha256":  "a2c7877eaacf52605f5d2b08000656fbc43f7bec1eaf6ef9e71b6b9103a9c14f",
+        "url":  "https://cdn.modrinth.com/data/fALzjamp/versions/RBuKjN4k/Chunky-Paper-1.5.66.jar"
+    },
+    {
+        "name":  "LuckPerms",
+        "version":  "5.5.71",
+        "target":  "plugins\\LuckPerms-Bukkit-5.5.71.jar",
+        "sha256":  "49cecb66fa1fd22a133039a490e9c1e5095a238e7cd66eb9d2a16fe6c897550d",
+        "url":  "https://cdn.modrinth.com/data/Vebnzrzj/versions/b0mk8uS6/LuckPerms-Bukkit-5.5.71.jar"
+    },
+    {
+        "name":  "Maintenance",
+        "version":  "5.1.1",
+        "target":  "plugins\\Maintenance-Paper-5.1.1.jar",
+        "sha256":  "56dd1df8ac6b807c246f0611e54a04b5efb1c8489390ca4d8aa559a775dbee12",
+        "url":  "https://cdn.modrinth.com/data/VCAqN1ln/versions/n4mZg8uE/Maintenance-Paper-5.1.1.jar"
+    },
+    {
+        "name":  "AuthMe",
+        "version":  "6.0.1",
+        "target":  "plugins\\AuthMe-6.0.1-Paper.jar",
+        "sha256":  "7704335e9e73a634d9d926344f77897f4c74f78f82453a59f5aa0f8d2722450a",
+        "url":  "https://cdn.modrinth.com/data/9js4IEHC/versions/fPuH4uYs/AuthMe-6.0.1-Paper.jar"
+    },
+    {
+        "name":  "PacketEvents",
+        "version":  "2.14.0",
+        "target":  "plugins\\packetevents-spigot-2.14.0.jar",
+        "sha256":  "060087c58ec268eae7dd0eb1f17ac3bea1eaadda1693414141ff64e506091bd7",
+        "url":  "https://cdn.modrinth.com/data/HYKaKraK/versions/m78nFxYg/packetevents-spigot-2.14.0.jar"
+    },
+    {
+        "name":  "SkinsRestorer",
+        "version":  "15.12.6",
+        "target":  "plugins\\SkinsRestorer.jar",
+        "sha256":  "a85b4a370f988741c9a38f4d0498262edacbf3220314790ac1c127461996359c",
+        "url":  "https://cdn.modrinth.com/data/TsLS8Py5/versions/ziIzW16f/SkinsRestorer.jar"
+    },
+    {
+        "name":  "GravesX",
+        "version":  "2026.4.9.3",
+        "target":  "plugins\\GravesX-2026.4.9.3.jar",
+        "sha256":  "c88c52ea8ce83e57c26db6d65244b6f16e26e76b0f86c533440c638dab5e6c2c",
+        "url":  "https://cdn.modrinth.com/data/vCFaodCy/versions/4n77mgrV/GravesX-2026.4.9.3.jar"
+    },
+    {
+        "name":  "GSit",
+        "version":  "3.8.0",
+        "target":  "plugins\\GSit-3.8.0.jar",
+        "sha256":  "ac6c759cf9601769e471579f9f6515e558d259e85d0068f22f99164f4ddae00f",
+        "url":  "https://cdn.modrinth.com/data/GOHbQGyX/versions/ybfOKLzp/GSit-3.8.0.jar"
+    },
+    {
+        "name":  "PatPat",
+        "version":  "1.2.5",
+        "target":  "plugins\\patpat-plugin-1.2.5.jar",
+        "sha256":  "f7597f5a923e31998a1504bbd90dad7188b6879189fdb26e3c906a8a644faf83",
+        "url":  "https://cdn.modrinth.com/data/dw7LChq9/versions/5GCMlK4e/patpat-plugin-1.2.5.jar"
+    },
+    {
+        "name":  "Simple Voice Chat",
+        "version":  "2.6.27",
+        "target":  "plugins\\voicechat-bukkit-2.6.27.jar",
+        "sha256":  "b2fab978bfd891576d6d2417b2886228493db30e9ffd81ad4f7b97af3a3cd13e",
+        "url":  "https://cdn.modrinth.com/data/9eGKb6K1/versions/3Br8wxJY/voicechat-bukkit-2.6.27.jar"
+    },
+    {
+        "name":  "BetterStructures",
+        "version":  "2.7.14",
+        "target":  "plugins\\BetterStructures.jar",
+        "sha256":  "1f7c19b3921d5db673c9bc4a57bb4c0a68f2bcc8e0574a00d957b99b72d3c482",
+        "url":  "https://cdn.modrinth.com/data/KYXglN2M/versions/AQGTeW7W/BetterStructures.jar"
+    },
+    {
+        "name":  "WorldEdit",
+        "version":  "7.4.6",
+        "target":  "plugins\\worldedit-bukkit-7.4.6.jar",
+        "sha256":  "e0ce67d870ad1fef8a40dd9d7926360caf3bb44722438545d6b20b55f82a0c91",
+        "url":  "https://cdn.modrinth.com/data/1u6JkXh5/versions/YFnqiUlL/worldedit-bukkit-7.4.6.jar"
+    },
+    {
+        "name":  "LOD Server Support",
+        "version":  "0.23.0",
+        "target":  "plugins\\lod-server-support-paper-0.23.0+26.3.jar",
+        "sha256":  "8e338aea65615fe3b761eee7d72ce061c8ba2679db620817029cf96dcd22fa06",
+        "url":  "https://cdn.modrinth.com/data/lKiXKLvv/versions/H42ep2os/lod-server-support-paper-0.23.0%2B26.3.jar"
+    },
+    {
+        "name":  "Wyck",
+        "version":  "4.0.0-837d6ec",
+        "target":  "plugins\\Wyck-4.0.0-837d6ec.jar",
+        "sha256":  "5f549c261ba5ad695b1b70ded57edaf55c78fefe357b3561db1c63b5f0d26e01",
+        "url":  "https://cdn.modrinth.com/data/S9oBXgoU/versions/UxeZlNwe/Wyck-4.0.0-837d6ec.jar"
+    }
+]
