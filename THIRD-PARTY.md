@@ -8,6 +8,8 @@ below. Read this before adding anything.
 | Component | Version | Licence | Source | State |
 |---|---|---|---|---|
 | Paper | 26.3 build 263 | GPL-3.0 | papermc.io | unmodified |
+| **Geyser** | 2.12.1-b1312 | **MIT** | geysermc.org | unmodified, config set to `auth-type: floodgate` |
+| **Floodgate** | 2.2.5-b141 | **MIT** | geysermc.org | unmodified |
 | Terra | 7.0.0-BETA+05ddc8b | **MIT** | github.com/PolyhedralDev/Terra | built from `master` |
 | Wyck | 4.0.0-837d6ec | GPL-3.0 | modrinth.com/plugin/wyck | unmodified |
 | Chunky | 1.5.66 | GPL-3.0 | modrinth.com/plugin/chunky | unmodified |
@@ -57,6 +59,7 @@ The Overworld pack that ships bundled in Terra is by **Astrash, Sancires and Aur
 | Item | Reason |
 |---|---|
 | **Simple Voice Chat** | Licence is **All Rights Reserved**. Download it yourself from Modrinth and drop it in `server/plugins/`. |
+| AuthMe (enabled) | Shipped in `server/plugins-disabled/`. It forces `/register`, which is wrong on an online-mode server; move it back only if you switch to offline mode. |
 | BetterStructures content packs (paid: Adventure, Echoes of the Past, 101 Premium Shrines; and the free ones) | Licensed content, not redistributable. Install via `/bs setup` or the plugin's `imports/` folder. |
 | Terralith / Tectonic / Terratonic | Not used by this preset, and Stardust Labs' licence restricts redistribution. |
 | Any world data, player data, logs, databases | Not part of a preset — and would leak identifiers. |

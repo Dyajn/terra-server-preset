@@ -11,8 +11,23 @@ LODs, graves, sitting, permissions and maintenance mode. Plugins, world-gen pack
 | End | **ReimagEND** — rings-of-life outer end, custom end cities | tuned |
 
 Also wired up: **LOD Server Support** (Voxy distant terrain), **BetterStructures** + WorldEdit,
-GravesX (2h graves), GSit (sit/lay/crawl), PatPat, LuckPerms, Maintenance, AuthMe, SkinsRestorer,
+GravesX (2h graves), GSit (sit/lay/crawl), PatPat, LuckPerms, Maintenance, SkinsRestorer,
 Chunky and mcgen for pre-generation.
+
+**Crossplay:** Geyser 2.12.1 + Floodgate are included and configured with `auth-type: floodgate`.
+Bedrock players join with only an Xbox account (no Java account required) and appear as `.Name`. Skins
+are converted through Floodgate, with SkinsRestorer's Floodgate listener registered. Bedrock clients
+**cannot** render Voxy LODs — inherent to the mod, not a config problem.
+
+### Ports
+
+| Port | Protocol | Use |
+|---|---|---|
+| 25565 | TCP | Java Edition |
+| 19132 | **UDP** | Bedrock (Geyser) |
+| 24454 | **UDP** | Simple Voice Chat |
+
+All three must be reachable, or the matching feature fails silently.
 
 ---
 
@@ -50,6 +65,10 @@ First boot takes ~1–2 minutes: Terra loads four config packs and Paper creates
 | **BetterStructures content packs** | Licensed/paid content | In-game `/bs setup` (needs a Nightbreak login), or drop zips in `plugins\BetterStructures\imports\` |
 
 Without them the server runs fine — you just have no proximity voice and no extra structures.
+
+**AuthMe is parked in `server/plugins-disabled/`.** It forces `/register`, which is wrong on an
+online-mode server; move it back only if you switch to offline mode (and then read the note about
+Bedrock skins in offline mode).
 
 ## Client side (optional)
 
