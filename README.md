@@ -78,6 +78,47 @@ Vanilla clients can join. Extras need a Fabric client:
   LODs — that limitation is inherent.
 - **Voice**: Simple Voice Chat client mod.
 
+## Offline mode (optional)
+
+The preset ships `online-mode=true`, which is what makes Bedrock skin conversion and Mojang identity
+work. If you need players **without Java accounts**, switch deliberately:
+
+```properties
+online-mode=false
+enforce-secure-profile=false
+```
+
+Then:
+- Geyser `auth-type` → `offline` (Floodgate must stay installed but goes inert — it requires online-mode).
+- Enable **AuthMe** from `server/plugins-disabled/` — without it, anyone can claim any username.
+- Expect **no Bedrock skin conversion** and name-derived UUIDs. Do this before launch; switching later
+  orphans player data.
+- Every player must `/register` *and* be whitelisted.
+
+Cracked **Java** clients cannot join `online-mode=true` — that is enforced authentication, not a bug.
+Floodgate only admits **Bedrock** clients.
+
+### Bedrock "Terracotta" / `InitialConnection-149`
+
+Bedrock 26.60+ joins over NetherNet: TCP signaling plus UDP media on the Bedrock port. A successful
+server **ping** followed by a failed join is almost always the advertised address. If Geyser logs
+
+```
+STUN ... maps this host to <public-ip>:<random-port>, a different port than udp/19132
+```
+
+it is advertising a NAT-mapped port players cannot reach. Pin it instead:
+
+```yaml
+bedrock:
+  signaling:
+    advertise-addresses:
+      - "<lan-or-public-ip>:19132"
+```
+
+Use the LAN IP for local testing; for internet players you must forward **TCP and UDP** 19132 (or use
+a playit UDP tunnel) and advertise that address.
+
 ## Tuning the terrain
 
 | Pack | File | Notable knobs |
