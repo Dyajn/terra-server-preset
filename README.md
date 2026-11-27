@@ -1,118 +1,101 @@
 # Terra crossplay server preset (Paper 26.3)
 
-A reproducible Paper server with **custom terrain in all three dimensions**, distant-horizon LODs,
-proximity voice, graves, sitting, permissions and maintenance mode — assembled from pinned components
-with verified hashes.
+A complete, ready-to-run Paper server with **custom terrain in all three dimensions**, distant-horizon
+LODs, graves, sitting, permissions and maintenance mode. Plugins, world-gen packs and tuned configs are
+**included** — download, accept the EULA, run.
 
-No world, no jars, no paid content in this repo. `bootstrap.ps1` downloads everything from official
-sources; `build-terra.ps1` compiles the one component that has no 26.3 release.
+| Dimension | Generator | State |
+|---|---|---|
+| Overworld | **Origen** — ~95 biomes, mountains, rivers, sinkholes | tuned |
+| Nether | **Tartarus** — lore-heavy nether biomes, lower lava sea | tuned |
+| End | **ReimagEND** — rings-of-life outer end, custom end cities | tuned |
+
+Also wired up: **LOD Server Support** (Voxy distant terrain), **BetterStructures** + WorldEdit,
+GravesX (2h graves), GSit (sit/lay/crawl), PatPat, LuckPerms, Maintenance, AuthMe, SkinsRestorer,
+Chunky and mcgen for pre-generation.
 
 ---
 
-## What you get
+## Run it
 
-| Dimension | Generator |
-|---|---|
-| Overworld | **Origen** (Terra pack) — ~95 biomes, dramatic terrain |
-| Nether | **Tartarus** (Terra pack) — lore-heavy nether biomes |
-| End | **ReimagEND** (Terra pack) — rings-of-life outer end, custom end cities |
-
-Plus:
-- **Voxy / Distant Horizons support** via LOD Server Support — `view-distance 8` looks like 192 chunks
-- **Simple Voice Chat** proximity audio
-- **BetterStructures** + WorldEdit for hand-built structures (content downloaded separately)
-- GravesX (2h expiry), GSit (sit/lay/crawl), PatPat, LuckPerms, Maintenance, AuthMe, SkinsRestorer
-- Chunky, pre-installed and ready for pre-generation
-
-## Requirements
-
-- **Windows**, PowerShell 5.1+
-- **git** (for the Terra build)
-- ~4 GB free disk (JDK 25 ≈ 350 MB, Gradle cache ≈ 1.1 GB, world grows after)
-- Java is handled: `bootstrap.ps1` fetches Temurin JDK 25 into `tools\java25`
-
-## Quick start
-
-```powershell
-git clone <your-repo-url> my-server
-cd my-server
-
-.\bootstrap.ps1                 # JDK 25 + all pinned plugins, hash-verified
-.\build-terra.ps1               # builds Terra from master and stages Origen (~5-15 min)
-```
-
-Then:
-
-1. Open `server\server.properties` and set **`eula=true`** (you are accepting Mojang's EULA), plus
-   `view-distance=8`, `simulation-distance=4`.
-2. `.\server\start.bat` — first boot creates `plugins\Terra\` and dumps the bundled packs. Let it finish,
-   then `stop`.
-3. Do the **metapack step** below, or your overworld will use the stock Overworld pack, not Origen.
-4. Start again. New world, all three dimensions custom.
-
-## After first boot — the metapack step
-
-Terra 7 decides which pack owns which dimension via a **metapack**, and metapacks override
-`bukkit.yml`. Out of the box it maps `overworld → OVERWORLD`; to use Origen:
-
-1. Extract `server\plugins\Terra\metapacks\default.zip` to a temp folder.
-2. In `metapack.yml`, change the overworld line:
-
-   ```yaml
-   packs:
-     "minecraft:overworld": "ORIGEN:ORIGEN"
-     "minecraft:the_nether": "TARTARUS:TARTARUS"
-     "minecraft:the_end": "REIMAGEND:REIMAGEND"
+1. **Java 25 is required** (Paper 26.3 will not boot on 21 or 24). Easiest:
+   ```powershell
+   .\bootstrap.ps1      # fetches JDK 25 into tools\ and verifies every bundled jar's hash
    ```
+   Or install Temurin 25 yourself; `server\start.bat` falls back to `%JAVA_HOME%` then `PATH`.
+2. In `server\server.properties`, set **`eula=true`** — you are accepting Mojang's EULA.
+3. `server\start.bat`
+4. Join `localhost`. The world generates on first join.
 
-3. Re-zip the *contents* of that folder (so `metapack.yml` sits at the archive root) back to
-   `default.zip`.
-4. Restart and confirm the log says `Linked config pack "ORIGEN:ORIGEN" to metapack`.
+First boot takes ~1–2 minutes: Terra loads four config packs and Paper creates the world.
 
-## Tuning
+## What's already configured
 
-Every dimension exposes documented knobs:
+- `view-distance=8`, `simulation-distance=4` — the LOD plugin covers the horizon, so this is
+  deliberate; do not raise it to "improve" distant terrain.
+- **Metapack** (`plugins\Terra\metapacks\default.zip`) maps `overworld → ORIGEN`,
+  `the_nether → TARTARUS`, `the_end → REIMAGEND`. Metapacks override `bukkit.yml`; edit the metapack,
+  not `bukkit.yml`, to change ownership.
+- Tuned pack configs: Origen `terrain-height 230`, ReimagEND `dragon-island-radius 320` plus a custom
+  `DRAGON_ISLAND_MIX` palette for the main island, Tartarus `lava-level 22`.
+- `plugins\LodServerSupport\lss-server-config.yaml`: 192-chunk LOD radius overworld/end, 64 nether,
+  generation concurrency capped at 8/4. **Raise `generation.concurrency` only on strong hardware** —
+  it generates terrain on demand.
 
-| Pack | File | Notable settings |
+## Two things you must add yourself (licences)
+
+| Missing | Why | How |
 |---|---|---|
-| Origen | `plugins\Terra\packs\Origen\customization.yml` | `terrain-height` (230 = stock), `elevation-fuzz`, biome/river/canyon spread |
-| ReimagEND | inside `packs\ReimagEND.zip` → `customization.yml` | `dragon-island-radius`, `island-flatness`, `outer-end-rings-scale`, `end-city-min` |
-| Tartarus | inside `packs\Tartarus.zip` → `options.yml` | `biome-size`, `lava-level`, biome weights |
+| **Simple Voice Chat** | All Rights Reserved — not redistributable | Download `voicechat-bukkit` from Modrinth into `server\plugins\` |
+| **BetterStructures content packs** | Licensed/paid content | In-game `/bs setup` (needs a Nightbreak login), or drop zips in `plugins\BetterStructures\imports\` |
 
-Three gotchas that cost real debugging time:
-
-1. **Bundled packs must be edited inside their zip.** Extracted folders make Terra re-dump the zips
-   from the jar on boot, giving duplicate pack IDs and a failed load. Only Origen (not bundled) is a
-   folder.
-2. **Meta arithmetic needs braces**: `${meta.yml:top-y} - 1`. Writing `$meta.yml:top-y - 1` makes Terra
-   look for a literal key and fails the entire pack.
-3. **Terrain changes only affect new chunks.** Delete the dimension folder under
-   `world\dimensions\minecraft\` or start a new world.
-
-## Pre-generation
-
-`pregen\` contains an mcgen + Chunky runner with three independent stops (bounded radius, supervisor
-deadline, watchdog kill). It refuses to run until you create `pregen\ALLOW-PREGEN.txt`. See
-`pregen\README.md`.
+Without them the server runs fine — you just have no proximity voice and no extra structures.
 
 ## Client side (optional)
 
-Players can join vanilla. Distant terrain needs, on a Fabric client: **Voxy** + **LOD Server Support**
-client jar. Voice needs **Simple Voice Chat** client mod. Bedrock via Geyser is *not* preinstalled —
-add Geyser + Floodgate if you want crossplay (note: Bedrock clients cannot render LODs).
+Vanilla clients can join. Extras need a Fabric client:
+
+- **Distant terrain**: Voxy + LOD Server Support client jar. Bedrock clients via Geyser can never see
+  LODs — that limitation is inherent.
+- **Voice**: Simple Voice Chat client mod.
+
+## Tuning the terrain
+
+| Pack | File | Notable knobs |
+|---|---|---|
+| Origen | `server\plugins\Terra\packs\Origen\customization.yml` | `terrain-height` (230 = stock), `elevation-fuzz`, biome/river/canyon spread |
+| ReimagEND | inside `packs\ReimagEND.zip` → `customization.yml` | `dragon-island-radius`, `island-flatness`, `outer-end-rings-scale`, `end-city-min` |
+| Tartarus | inside `packs\Tartarus.zip` → `options.yml` | `biome-size`, `lava-level`, biome weights |
+
+Three traps, learned the hard way:
+
+1. **Bundled packs must be edited inside their zip.** Extract them and Terra re-dumps the originals from
+   the jar on next boot → duplicate pack IDs → load failure. Origen is the exception (not bundled, so a
+   folder is correct).
+2. **Meta arithmetic needs braces**: `${meta.yml:top-y} - 1`, never `$meta.yml:top-y - 1`.
+3. **Terrain changes only affect new chunks.** Delete `world\dimensions\minecraft\<dimension>` or start a
+   fresh world.
+
+## Updating Terra
+
+Terra has no released 26.3 build — the jar here was compiled from `master` (PR #559). To update:
+`.\build-terra.ps1`. Re-check that Origen still loads; it is the oldest component.
+
+## Pre-generation
+
+`pregen\` runs mcgen + Chunky with three independent stops (bounded radius, supervisor deadline,
+watchdog). It refuses to run until you create `pregen\ALLOW-PREGEN.txt`. See `pregen\README.md`.
 
 ## Known limitations
 
-- **Terra is a beta built from master.** No 26.3 release exists; this repo builds it. Re-run
-  `build-terra.ps1` to update, and expect breakage on upstream changes.
-- **Terra packs ship no vanilla structures** — no villages, no strongholds, so no natural End portal;
-  no nether fortress either. BetterStructures supplies its own structures. Plan progression accordingly.
-- **`seismic ... theUnsafe` error on boot** is benign — JDK 25 hides it, Terra falls back to slower
-  reflection.
-- **`vanilla-generation` attribute is ignored on Bukkit** — Tartarus/ReimagEND mix-in is skipped.
+- **Terra is a beta built from source.** Expect upstream breakage.
+- **No vanilla structures** — Terra packs ship no villages or strongholds, so no natural End portal,
+  and Tartarus has no nether fortress. BetterStructures supplies its own structures. Plan progression
+  accordingly (or add a structure plugin).
+- `seismic ... theUnsafe` on boot is benign (JDK 25 hides it; Terra falls back to slower reflection).
+- `vanilla-generation` attribute is ignored on Bukkit, so Tartarus/ReimagEND's vanilla mix-in is skipped.
 
-## Licensing
+## Licences
 
-Scripts, configs and docs: MIT (see `LICENSE`). Third-party components are **not** redistributed —
-`manifest.json` pins official URLs and hashes. Read `THIRD-PARTY.md` before adding anything: paid
-BetterStructures packs and Stardust Labs packs must never be committed.
+Repo code: MIT (`LICENSE`). Every bundled component is redistributable under its own licence — see
+`THIRD-PARTY.md` for the full table, attribution for the CC-BY packs, and the list of modifications.

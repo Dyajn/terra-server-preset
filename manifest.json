@@ -70,13 +70,6 @@
         "url":  "https://cdn.modrinth.com/data/dw7LChq9/versions/5GCMlK4e/patpat-plugin-1.2.5.jar"
     },
     {
-        "name":  "Simple Voice Chat",
-        "version":  "2.6.27",
-        "target":  "plugins\\voicechat-bukkit-2.6.27.jar",
-        "sha256":  "b2fab978bfd891576d6d2417b2886228493db30e9ffd81ad4f7b97af3a3cd13e",
-        "url":  "https://cdn.modrinth.com/data/9eGKb6K1/versions/3Br8wxJY/voicechat-bukkit-2.6.27.jar"
-    },
-    {
         "name":  "BetterStructures",
         "version":  "2.7.14",
         "target":  "plugins\\BetterStructures.jar",

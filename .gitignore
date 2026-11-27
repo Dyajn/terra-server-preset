@@ -1,4 +1,4 @@
-# --- server runtime (never commit) ---
+# --- runtime world & server state (never commit) ---
 server/world/
 server/world_nether/
 server/world_the_end/
@@ -7,36 +7,38 @@ server/libraries/
 server/versions/
 server/cache/
 server/.paper/
-server/usercache.json
+server/eula.txt
 server/ops.json
 server/whitelist.json
-server/banned-*.json
-server/eula.txt
-server/*.jar
-server/plugins/*.jar
-server/plugins/**/*.db
-server/plugins/**/*.mv.db
-server/plugins/**/*.trace.db
-server/plugins/**/data/
+server/usercache.json
+server/banned-ips.json
+server/banned-players.json
+server/plugins/spark/
+
+# --- plugin runtime data: jars and configs stay, state goes ---
+server/plugins/*/data/
 server/plugins/LuckPerms/
 server/plugins/AuthMe/
 server/plugins/BetterStructures/
-server/plugins/Terra/packs/
-server/plugins/Terra/imports/
+server/plugins/BetterStructures/imports/
+server/plugins/voicechat/
+server/plugins/Terra/addons/
+server/plugins/**/*.db
+server/plugins/**/*.mv.db
+server/plugins/**/*.trace.db
 
-# --- build artefacts ---
-build/
-tools/
+# --- pregen runtime ---
 pregen/mcgen.exe
 pregen/job.json
 pregen/pregen.log*
 pregen/server.properties.bak
 pregen/ALLOW-PREGEN.txt
-pregen/server.properties.bak
+
+# --- build / tooling ---
+build/
+tools/
 
 # --- misc ---
 *.log
-*.zip
-!server/world/datapacks/.gitkeep
 .DS_Store
 Thumbs.db

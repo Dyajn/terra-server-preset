@@ -80,9 +80,9 @@ if ($failed.Count -gt 0) {
 Write-Host "Components installed." -ForegroundColor Green
 Write-Host ""
 Write-Host "Next:" -ForegroundColor Yellow
-Write-Host "  1. .\build-terra.ps1        # Terra has no 26.3 release; it must be built"
-Write-Host "  2. .\server\start.bat       # first boot generates configs and the world"
-Write-Host "  3. In server\server.properties, set: eula=true (required), view-distance=8, simulation-distance=4"
+Write-Host "  1. .\server\start.bat        # first boot generates configs and the world"
+Write-Host "  2. In server\server.properties set eula=true (you accept Mojang's EULA)"
 Write-Host ""
-Write-Host "Then see README.md 'After first boot' for the metapack step - without it the overworld"
-Write-Host "uses the Overworld pack instead of Origen."
+Write-Host "Terra, Wyck and every world-gen pack are already bundled - there is no build step."
+Write-Host "NOT included for licensing reasons: Simple Voice Chat, BetterStructures content packs."
+Write-Host "See README.md and THIRD-PARTY.md."
